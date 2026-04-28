@@ -1,0 +1,40 @@
+@WebApplication1_HostAddress = http://localhost:5168
+
+### Get all appointments
+GET {{WebApplication1_HostAddress}}/api/appointments
+Accept: application/json
+
+### Get appointments filtered by status and last name
+GET {{WebApplication1_HostAddress}}/api/appointments?status=Scheduled&patientLastName=Kowalska
+Accept: application/json
+
+### Get one appointment
+GET {{WebApplication1_HostAddress}}/api/appointments/1
+Accept: application/json
+
+### Create appointment
+POST {{WebApplication1_HostAddress}}/api/appointments
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 2,
+  "appointmentDate": "2026-05-20T10:30:00",
+  "reason": "Control visit"
+}
+
+### Update appointment
+PUT {{WebApplication1_HostAddress}}/api/appointments/1
+Content-Type: application/json
+
+{
+  "idPatient": 1,
+  "idDoctor": 1,
+  "appointmentDate": "2026-05-22T12:00:00",
+  "status": "Scheduled",
+  "reason": "Rescheduled cardiology consultation",
+  "internalNotes": "Patient asked for a later hour."
+}
+
+### Delete appointment
+DELETE {{WebApplication1_HostAddress}}/api/appointments/1
